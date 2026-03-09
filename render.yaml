@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: telegram-otp-bot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT main:app
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        value: 8432141146:AAEG_MbHeKpCyXnTM5lEiQUwyoOf5m7ROkE
+        sync: false
+      - key: TELEGRAM_GROUP_ID
+        value: -1003862948715
+        sync: false
+      - key: TELEGRAM_PERSONAL_CHAT_ID
+        value: 7423762939
+        sync: false
+      - key: IVASMS_EMAIL
+        value: "your_ivasms_email@example.com"
+        sync: false
+      - key: IVASMS_PASSWORD
+        value: "your_ivasms_password"
+        sync: false
+      - key: SESSION_SECRET
+        value: "telegram-otp-bot-secret-key"
+        sync: false
+      - key: DATABASE_URL
+        value: sqlite:///bot.db
+      - key: DEBUG
+        value: "0"
